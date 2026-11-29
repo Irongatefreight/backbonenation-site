@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How it works for Shippers — Backbone Nation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --asphalt:#0C0E12; --asphalt-2:#161A20; --bone:#F5F1E8; --steel:#8B929A; --accent:#C2410C; --accent-soft:#9A3412; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--asphalt); color:var(--bone); line-height:1.55; }
+  .display { font-family:Oswald,Inter,sans-serif; letter-spacing:-0.01em; text-transform:uppercase; }
+  .container { max-width:1100px; margin:0 auto; padding:0 24px; }
+  a { color:inherit; text-decoration:none; }
+  header { position:sticky; top:0; z-index:40; background:rgba(12,14,18,0.94); backdrop-filter:blur(12px); border-bottom:1px solid rgba(245,241,232,0.08); }
+  header .inner { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { display:flex; align-items:center; gap:12px; font-weight:700; }
+  .logo img { width:36px; height:36px; border-radius:6px; }
+  .btn { display:inline-flex; align-items:center; background:var(--accent); color:white; font-weight:600; padding:12px 20px; border-radius:4px; font-size:14px; border:none; cursor:pointer; }
+  .btn:hover { background:var(--accent-soft); }
+  .hero-img { width:100%; height:420px; object-fit:cover; display:block; }
+  .section { padding:72px 0; }
+  .section.alt { background:var(--asphalt-2); }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:52px; line-height:0.95; margin:12px 0 16px; font-weight:700; }
+  h2 { font-size:32px; margin:8px 0 16px; font-weight:700; }
+  .sub { color:var(--steel); max-width:640px; font-size:17px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:32px; }
+  .grid img { width:100%; border-radius:4px; }
+  .steps { display:grid; grid-template-columns:1fr; gap:28px; margin-top:32px; }
+  .step { border-left:3px solid var(--accent); padding-left:20px; }
+  .step .num { font-family:Oswald,sans-serif; font-size:13px; color:var(--accent); font-weight:700; letter-spacing:0.1em; }
+  .step h3 { margin:4px 0 6px; font-size:20px; }
+  .step p { margin:0; color:var(--steel); }
+  footer { border-top:1px solid rgba(245,241,232,0.08); padding:40px 0; font-size:13px; color:var(--steel); }
+  @media (max-width:800px) { h1{font-size:36px;} .grid{grid-template-columns:1fr;} .hero-img{height:280px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="container inner">
+    <a href="index.html" class="logo">
+      <img src="mark.jpg" alt="Backbone Nation" />
+      <div class="display">Backbone Nation</div>
+    </a>
+    <a href="index.html#access" class="btn">Get Early Access</a>
+  </div>
+</header>
+
+<img src="dock-line.jpg" alt="Shipper dock" class="hero-img" />
+
+<section class="section">
+  <div class="container">
+    <div class="eyebrow">For Shippers</div>
+    <h1 class="display">Work directly with verified carriers. Protect your freight.</h1>
+    <p class="sub">Post loads in a workspace brokers cannot see. Control who picks up, require the right driver, and keep private conversations private.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="display">How it works for shippers</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3 class="display">Verify your company</h3>
+        <p>Complete the same company and identity checks required of every participant. Access is tied to real people.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3 class="display">Post in a protected workspace</h3>
+        <p>Direct shipper freight lives in a separate space. Brokers do not see those loads, threads, or contacts. You choose whether to also post brokered freight.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3 class="display">Require verification at the dock</h3>
+        <p>Driver selfie and location checks confirm the assigned driver and truck are actually at your facility before the rate confirmation unlocks.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3 class="display">Access broker intelligence if you need it</h3>
+        <p>Shipper Pro includes paid access to aggregate broker accountability data so you can evaluate who you work with. Private reports stay protected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid">
+    <div>
+      <h2 class="display">What stays private</h2>
+      <ul style="color:var(--steel); padding-left:18px;">
+        <li>Your direct loads and conversations with carriers</li>
+        <li>Driver swap decisions</li>
+        <li>Documents and rate terms until verification clears</li>
+        <li>Your choice of whether brokers can see any given load</li>
+      </ul>
+      <p style="margin-top:20px;"><a href="index.html#access" class="btn">Join the early access list</a></p>
+    </div>
+    <img src="dock-dusk.jpg" alt="Dock at dusk" />
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="index.html">← Back to Backbone Nation</a><br>
+    <span style="display:inline-block;margin-top:12px;">Carrier first. Always. Technology platform, not a freight broker.</span>
+  </div>
+</footer>
+</body>
+</html>

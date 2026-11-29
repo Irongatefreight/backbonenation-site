@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backbone Nation — Built for the people who carry America</title>
+<meta name="description" content="America runs on trucks. The people who move freight should control it. Backbone Nation is a protected, carrier-first network. Join the early access list." />
+<meta name="robots" content="index, follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --asphalt: #0C0E12;
+    --asphalt-2: #14171D;
+    --bone: #F5F1E8;
+    --steel: #8A919A;
+    --accent: #C2410C;
+    --accent-soft: #9A3412;
+    --line: rgba(245,241,232,0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--asphalt); color: var(--bone); line-height: 1.5; }
+  .display { font-family: Oswald, Inter, sans-serif; letter-spacing: -0.015em; text-transform: uppercase; }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(12,14,18,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .logo img { width: 32px; height: 32px; border-radius: 4px; }
+  .logo .name { font-size: 15px; letter-spacing: 0.03em; }
+  .logo .tag { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); font-weight: 500; margin-top: 1px; }
+  nav { display: flex; align-items: center; gap: 24px; }
+  nav a { color: var(--steel); font-size: 13px; font-weight: 500; }
+  nav a:hover { color: var(--bone); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: white; font-weight: 600;
+    padding: 12px 18px; border-radius: 3px; font-size: 13px; letter-spacing: 0.01em;
+    border: none; cursor: pointer; transition: background 0.12s;
+  }
+  .btn:hover { background: var(--accent-soft); }
+  .btn-ghost {
+    background: transparent; border: 1px solid rgba(245,241,232,0.2); color: var(--bone);
+  }
+  .btn-ghost:hover { background: rgba(245,241,232,0.05); }
+
+  .banner {
+    background: #16120F;
+    border-bottom: 1px solid rgba(194,65,12,0.25);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #D4C4B8;
+    letter-spacing: 0.01em;
+  }
+  .banner strong { color: var(--accent); }
+
+  .hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex; align-items: flex-end;
+    padding: 100px 0 64px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('highway.jpg') center/cover no-repeat;
+    filter: brightness(0.48) contrast(1.1);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--asphalt) 0%, rgba(12,14,18,0.45) 55%, rgba(12,14,18,0.15) 100%);
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 56px; line-height: 0.88; margin: 8px 0 12px; font-weight: 700; max-width: 740px; }
+  .lead { font-size: 17px; color: #D0CCC4; max-width: 460px; margin: 0 0 24px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .section { padding: 64px 0; }
+  .section.alt { background: var(--asphalt-2); }
+  h2 { font-size: 34px; margin: 4px 0 8px; font-weight: 700; line-height: 1.0; }
+  .sub { color: var(--steel); max-width: 500px; font-size: 15px; }
+
+  .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); margin-top: 28px; }
+  .lane { padding: 28px 24px; border-right: 1px solid var(--line); }
+  .lane:last-child { border-right: none; }
+  .lane h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: 0.03em; }
+  .lane p { margin: 0; color: var(--steel); font-size: 14px; }
+  .lane a { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .lane a:hover { color: #E07040; }
+
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; margin-top: 28px; }
+  .pillar h3 { margin: 0 0 4px; font-size: 16px; letter-spacing: 0.02em; }
+  .pillar p { margin: 0; color: var(--steel); font-size: 14px; }
+
+  .verify { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .verify img { width: 100%; border-radius: 2px; }
+  .verify ul { padding-left: 16px; margin: 12px 0 0; color: var(--steel); font-size: 14px; }
+  .verify li { margin-bottom: 4px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+  .step .num { font-family: Oswald, sans-serif; font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 0.14em; }
+  .step h3 { margin: 4px 0 6px; font-size: 18px; letter-spacing: 0.02em; }
+  .step p { margin: 0; color: var(--steel); font-size: 14px; }
+
+  .signup { background: var(--asphalt-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .signup-box { max-width: 480px; margin: 0 auto; text-align: center; }
+  .form { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .form input, .form select {
+    background: #0C0E12;
+    border: 1px solid rgba(245,241,232,0.12);
+    color: var(--bone);
+    padding: 12px 14px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
+  }
+  .form input:focus, .form select:focus { outline: none; border-color: var(--accent); }
+  .form input::placeholder { color: #6B7280; }
+  .form-note { font-size: 11px; color: var(--steel); margin-top: 10px; text-align: center; }
+  .success {
+    display: none;
+    background: rgba(194,65,12,0.08);
+    border: 1px solid rgba(194,65,12,0.25);
+    padding: 16px;
+    border-radius: 3px;
+    margin-top: 16px;
+    color: var(--bone);
+    font-size: 14px;
+  }
+  .success.show { display: block; }
+
+  .cta { text-align: center; padding: 80px 0; }
+  .cta h2 { font-size: 40px; max-width: 680px; margin: 8px auto 12px; }
+  .cta p { color: var(--steel); max-width: 420px; margin: 0 auto 22px; font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 22px; font-size: 12px; color: var(--steel); }
+  footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  footer a:hover { color: var(--bone); }
+
+  @media (max-width: 800px) {
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    .lanes, .pillars, .verify, .steps { grid-template-columns: 1fr; }
+    .lane { border-right: none; border-bottom: 1px solid var(--line); }
+    nav { display: none; }
+    .hero { min-height: auto; padding: 80px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container inner">
+    <a href="#" class="logo">
+      <img src="mark.jpg" alt="Backbone Nation" />
+      <div>
+        <div class="name display">Backbone Nation</div>
+        <div class="tag">Carrier First. Always.</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#who">Who it’s for</a>
+      <a href="#different">What makes it different</a>
+      <a href="#verify">Broker Verify</a>
+      <a href="#access" class="btn">Get Early Access</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner">
+  <strong>Early access only.</strong> The network is still being finished. Join the list — we’ll open it to you first.
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="eyebrow">Built for the people who carry America</div>
+    <h1 class="display">America runs on trucks.<br>The people who move freight should control it.</h1>
+    <p class="lead">A protected, carrier-first network for carriers, shippers, and trusted brokers. No freight money moves through us.</p>
+    <div class="actions">
+      <a href="#access" class="btn">Get Early Access</a>
+      <a href="carriers.html" class="btn btn-ghost">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="who">
+  <div class="container">
+    <div class="eyebrow">Who it’s for</div>
+    <h2 class="display">Three clear lanes.</h2>
+    <div class="lanes">
+      <div class="lane">
+        <h3 class="display">Carriers</h3>
+        <p>Find freight. Protect your business. Choose who gets access.</p>
+        <a href="carriers.html">How it works for carriers →</a>
+      </div>
+      <div class="lane">
+        <h3 class="display">Shippers</h3>
+        <p>Work directly with verified carriers in a protected environment.</p>
+        <a href="shippers.html">How it works for shippers →</a>
+      </div>
+      <div class="lane">
+        <h3 class="display">Brokers</h3>
+        <p>Operate in a separate permission-based lane and earn trust the right way.</p>
+        <a href="brokers.html">How it works for brokers →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="different">
+  <div class="container">
+    <div class="eyebrow">What makes it different</div>
+    <h2 class="display">Built for the people doing the work.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3 class="display">Carrier First</h3>
+        <p>The network is built around the people who actually move the freight. Carriers choose who can reach them.</p>
+      </div>
+      <div class="pillar">
+        <h3 class="display">Direct When Allowed</h3>
+        <p>Shippers and carriers can work directly in a protected space. Brokers stay in their own lane.</p>
+      </div>
+      <div class="pillar">
+        <h3 class="display">Broker Verify</h3>
+        <p>Trust is earned through conduct, not assumed. Carriers can evaluate. Brokers see only aggregate accountability.</p>
+      </div>
+      <div class="pillar">
+        <h3 class="display">No Freight Money Moves Through Us</h3>
+        <p>We are a technology platform. Companies contract and pay one another. We never hold freight funds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="verify">
+  <div class="container verify">
+    <div>
+      <div class="eyebrow">Broker Verify</div>
+      <h2 class="display">Trust should be earned, not assumed.</h2>
+      <p class="sub">Carriers need a clear way to evaluate broker conduct before they haul. Brokers need a fair system that protects the people reporting issues while still holding the network accountable.</p>
+      <ul>
+        <li>Carriers can evaluate broker conduct</li>
+        <li>Brokers see only protected, aggregate accountability</li>
+        <li>Reporters stay protected</li>
+        <li>Shippers can access broker intelligence through paid access</li>
+      </ul>
+    </div>
+    <img src="truck.jpg" alt="American freight" />
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="container">
+    <div class="eyebrow">How it works</div>
+    <h2 class="display">Three steps. No unnecessary middleman.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3 class="display">Join and verify</h3>
+        <p>Create an account and complete the required company and identity checks.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3 class="display">Connect in your lane</h3>
+        <p>Find freight or carriers in your permitted workspace and agree on terms directly.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3 class="display">Move freight with control</h3>
+        <p>Manage documents and shipment updates. Freight payments stay between the contracting parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section signup" id="access">
+  <div class="container">
+    <div class="signup-box">
+      <div class="eyebrow">Early Access</div>
+      <h2 class="display">Get on the list.</h2>
+      <p class="sub" style="margin: 0 auto;">The full network is still being finished. Join the early access list and we’ll open it to you first — with a promotion when we go live.</p>
+
+      <form class="form" id="access-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <select name="role" required>
+          <option value="" disabled selected>I am a…</option>
+          <option value="Carrier">Carrier</option>
+          <option value="Shipper">Shipper</option>
+          <option value="Broker">Broker</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="hidden" name="_subject" value="Backbone Nation Early Access" />
+        <button type="submit" class="btn">Request Early Access</button>
+      </form>
+      <div class="success" id="success">You’re on the list. We’ll be in touch when the network opens.</div>
+      <p class="form-note">No spam. We’ll only email you about access and the launch promotion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="eyebrow">Join Backbone Nation</div>
+    <h2 class="display">The backbone of America has carried everyone else long enough.</h2>
+    <p>It’s time to build something for the people doing the work.</p>
+    <a href="#access" class="btn">Get Early Access</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container inner">
+    <div>
+      <div class="logo" style="margin-bottom:6px;">
+        <img src="mark.jpg" alt="" style="width:26px;height:26px;border-radius:3px;" />
+        <div class="name display" style="color:var(--bone);">Backbone Nation</div>
+      </div>
+      <div>Carrier first. Always.<br>Built for the people who carry America.</div>
+    </div>
+    <div style="display:flex;gap:20px;align-items:center;">
+      <a href="#how">How it works</a>
+      <a href="#verify">Broker Verify</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:help@backbonenation.com">Help</a>
+    </div>
+  </div>
+  <div class="container" style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;">
+    © 2026 Backbone Nation. Technology platform, not a freight broker. Companies contract and pay one another independently. Verification reduces risk but is not a guarantee.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('access-form').addEventListener('submit', function(e) {
+    if (this.action.includes('YOUR_FORM_ID')) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('success').classList.add('show');
+    }
+  });
+</script>
+
+</body>
+</html>

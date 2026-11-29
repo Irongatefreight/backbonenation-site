@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How it works for Brokers — Backbone Nation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --asphalt:#0C0E12; --asphalt-2:#161A20; --bone:#F5F1E8; --steel:#8B929A; --accent:#C2410C; --accent-soft:#9A3412; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--asphalt); color:var(--bone); line-height:1.55; }
+  .display { font-family:Oswald,Inter,sans-serif; letter-spacing:-0.01em; text-transform:uppercase; }
+  .container { max-width:1100px; margin:0 auto; padding:0 24px; }
+  a { color:inherit; text-decoration:none; }
+  header { position:sticky; top:0; z-index:40; background:rgba(12,14,18,0.94); backdrop-filter:blur(12px); border-bottom:1px solid rgba(245,241,232,0.08); }
+  header .inner { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { display:flex; align-items:center; gap:12px; font-weight:700; }
+  .logo img { width:36px; height:36px; border-radius:6px; }
+  .btn { display:inline-flex; align-items:center; background:var(--accent); color:white; font-weight:600; padding:12px 20px; border-radius:4px; font-size:14px; border:none; cursor:pointer; }
+  .btn:hover { background:var(--accent-soft); }
+  .hero-img { width:100%; height:420px; object-fit:cover; display:block; }
+  .section { padding:72px 0; }
+  .section.alt { background:var(--asphalt-2); }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:52px; line-height:0.95; margin:12px 0 16px; font-weight:700; }
+  h2 { font-size:32px; margin:8px 0 16px; font-weight:700; }
+  .sub { color:var(--steel); max-width:640px; font-size:17px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:32px; }
+  .grid img { width:100%; border-radius:4px; }
+  .steps { display:grid; grid-template-columns:1fr; gap:28px; margin-top:32px; }
+  .step { border-left:3px solid var(--accent); padding-left:20px; }
+  .step .num { font-family:Oswald,sans-serif; font-size:13px; color:var(--accent); font-weight:700; letter-spacing:0.1em; }
+  .step h3 { margin:4px 0 6px; font-size:20px; }
+  .step p { margin:0; color:var(--steel); }
+  footer { border-top:1px solid rgba(245,241,232,0.08); padding:40px 0; font-size:13px; color:var(--steel); }
+  @media (max-width:800px) { h1{font-size:36px;} .grid{grid-template-columns:1fr;} .hero-img{height:280px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="container inner">
+    <a href="index.html" class="logo">
+      <img src="mark.jpg" alt="Backbone Nation" />
+      <div class="display">Backbone Nation</div>
+    </a>
+    <a href="index.html#access" class="btn">Get Early Access</a>
+  </div>
+</header>
+
+<img src="yard-aerial.jpg" alt="Freight yard" class="hero-img" />
+
+<section class="section">
+  <div class="container">
+    <div class="eyebrow">For Brokers</div>
+    <h1 class="display">Operate in your own lane. Earn trust the right way.</h1>
+    <p class="sub">Post freight, connect with carriers who opt in, and build a record of conduct. You do not see private shipper direct loads or conversations.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="display">How it works for brokers</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3 class="display">Verify your company</h3>
+        <p>Same company and identity checks as everyone else. Access is tied to real people and real authority.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3 class="display">Post in the brokered lane</h3>
+        <p>Your loads and contacts stay in the permission-based broker workspace. Private shipper rooms and direct freight are invisible to you by design.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3 class="display">Connect with carriers who allow it</h3>
+        <p>Carriers choose whether brokers can contact them. You work with those who opt in, with full carrier verification proof at the dock.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3 class="display">Broker Verify — aggregate only</h3>
+        <p>Carriers can evaluate conduct. You see only protected, aggregate accountability. Individual reporters stay protected. This is how trust is earned, not assumed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid">
+    <div>
+      <h2 class="display">What you get</h2>
+      <ul style="color:var(--steel); padding-left:18px;">
+        <li>Your own freight and carrier connections</li>
+        <li>Verification proof on carriers who haul for you</li>
+        <li>Aggregate accountability you can improve over time</li>
+        <li>No access to private shipper data — by design</li>
+      </ul>
+      <p style="margin-top:20px;"><a href="index.html#access" class="btn">Join the early access list</a></p>
+    </div>
+    <img src="hands-phone.jpg" alt="Verification in cab" />
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="index.html">← Back to Backbone Nation</a><br>
+    <span style="display:inline-block;margin-top:12px;">Carrier first. Always. Technology platform, not a freight broker.</span>
+  </div>
+</footer>
+</body>
+</html>
